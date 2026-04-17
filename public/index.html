@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>陈雨萱｜试用期工作计划</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0f0e;
+    --paper: #f5f2ec;
+    --paper-warm: #ede9e0;
+    --moss: #2d4a3e;
+    --moss-light: #3d6454;
+    --moss-pale: #d4e4dd;
+    --vermillion: #c0392b;
+    --gold: #b8923a;
+    --grey-mid: #7a7570;
+    --grey-light: #ccc7be;
+    --grey-xlight: #e8e4dc;
+    --stamp-red: #b5281c;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Grain texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.6;
+  }
+
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 60px 48px 80px;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    padding-bottom: 32px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 48px;
+    position: relative;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .doc-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    color: var(--grey-mid);
+    text-transform: uppercase;
+  }
+
+  .main-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 42px;
+    line-height: 1.05;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .main-title em {
+    font-style: italic;
+    color: var(--moss);
+  }
+
+  .sub-title {
+    font-size: 13px;
+    color: var(--grey-mid);
+    letter-spacing: 0.05em;
+    margin-top: 4px;
+    font-weight: 300;
+  }
+
+  .header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+
+  /* Hanko stamp */
+  .stamp {
+    width: 72px;
+    height: 72px;
+    position: relative;
+  }
+
+  .stamp svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .meta-row {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--grey-mid);
+    letter-spacing: 0.15em;
+    text-align: right;
+  }
+
+  /* ─── PROFILE BAR ─── */
+  .profile-bar {
+    display: flex;
+    gap: 0;
+    margin-bottom: 48px;
+    border: 1px solid var(--grey-light);
+    background: white;
+    animation: fadeUp 0.7s 0.1s ease both;
+    overflow: hidden;
+  }
+
+  .profile-cell {
+    flex: 1;
+    padding: 20px 24px;
+    border-right: 1px solid var(--grey-light);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .profile-cell:last-child { border-right: none; }
+
+  .profile-cell.highlight {
+    background: var(--moss);
+    color: white;
+  }
+
+  .profile-cell.highlight .cell-label { color: rgba(255,255,255,0.55); }
+  .profile-cell.highlight .cell-value { color: white; }
+
+  .cell-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--grey-mid);
+    text-transform: uppercase;
+  }
+
+  .cell-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .cell-value.large {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+  }
+
+  .pill {
+    display: inline-block;
+    background: var(--moss-pale);
+    color: var(--moss);
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+    margin-top: 2px;
+  }
+
+  .pill.warn {
+    background: #fdecea;
+    color: var(--vermillion);
+  }
+
+  /* ─── SECTION TITLE ─── */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--grey-mid);
+    letter-spacing: 0.1em;
+  }
+
+  .section-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--ink);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--grey-light);
+  }
+
+  /* ─── PHASE TIMELINE ─── */
+  .timeline {
+    position: relative;
+    margin-bottom: 56px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .timeline-track {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+
+  .timeline-track::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 2px;
+    background: linear-gradient(to right, var(--moss), var(--moss-light), var(--grey-light), var(--grey-light));
+    z-index: 0;
+  }
+
+  .phase-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 8px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .phase-dot {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    position: relative;
+    transition: transform 0.2s ease;
+  }
+
+  .phase-dot:hover { transform: scale(1.08); }
+
+  .phase-card:nth-child(1) .phase-dot { background: var(--moss); }
+  .phase-card:nth-child(2) .phase-dot { background: var(--moss-light); }
+  .phase-card:nth-child(3) .phase-dot { background: #5a7a6e; }
+  .phase-card:nth-child(4) .phase-dot { background: var(--grey-light); }
+
+  .phase-dot-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: white;
+  }
+
+  .phase-card:nth-child(4) .phase-dot-num { color: var(--grey-mid); }
+
+  .phase-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: var(--grey-mid);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+
+  .phase-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .phase-time {
+    font-size: 11px;
+    color: var(--grey-mid);
+  }
+
+  /* ─── PHASE DETAIL CARDS ─── */
+  .phases-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-bottom: 56px;
+    background: var(--grey-light);
+    border: 1px solid var(--grey-light);
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .phase-detail {
+    background: var(--paper);
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .phase-detail::before {
+    content: attr(data-phase);
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    font-family: 'DM Serif Display', serif;
+    font-size: 80px;
+    color: var(--grey-xlight);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .phase-detail-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .phase-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 600;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .phase-detail:nth-child(1) .phase-badge { background: var(--moss); color: white; }
+  .phase-detail:nth-child(2) .phase-badge { background: var(--moss-light); color: white; }
+  .phase-detail:nth-child(3) .phase-badge { background: #5a7a6e; color: white; }
+  .phase-detail:nth-child(4) .phase-badge { background: var(--grey-mid); color: white; }
+
+  .phase-detail-title {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .phase-detail-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--ink);
+  }
+
+  .phase-detail-period {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--grey-mid);
+    letter-spacing: 0.1em;
+  }
+
+  .task-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .task-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .task-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .task-text {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  .task-text strong {
+    font-weight: 600;
+    color: var(--moss);
+  }
+
+  .deliverable-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    background: var(--paper-warm);
+    border: 1px solid var(--grey-light);
+    color: var(--grey-mid);
+    padding: 2px 7px;
+    border-radius: 2px;
+    margin-top: 5px;
+    letter-spacing: 0.05em;
+  }
+
+  .phase-detail:nth-child(1) .deliverable-tag { border-color: var(--moss); color: var(--moss); background: var(--moss-pale); }
+
+  .urgent-banner {
+    background: #fff8f7;
+    border-left: 3px solid var(--vermillion);
+    padding: 10px 14px;
+    margin-top: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .urgent-banner p {
+    font-size: 11px;
+    color: var(--vermillion);
+    line-height: 1.5;
+  }
+
+  .urgent-banner strong { font-weight: 600; }
+
+  /* ─── KPI GRID ─── */
+  .kpi-section {
+    margin-bottom: 56px;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--grey-light);
+    border: 1px solid var(--grey-light);
+    margin-bottom: 2px;
+  }
+
+  .kpi-card {
+    background: white;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: background 0.2s ease;
+  }
+
+  .kpi-card:hover { background: var(--moss-pale); }
+
+  .kpi-icon-wrap {
+    width: 36px;
+    height: 36px;
+    background: var(--paper-warm);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .kpi-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--moss);
+    line-height: 1;
+  }
+
+  .kpi-unit {
+    font-size: 14px;
+    color: var(--grey-mid);
+  }
+
+  .kpi-desc {
+    font-size: 11.5px;
+    color: var(--grey-mid);
+    line-height: 1.5;
+  }
+
+  .kpi-row2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--grey-light);
+    border: 1px solid var(--grey-light);
+  }
+
+  .kpi-soft {
+    background: var(--paper);
+    padding: 20px 24px;
+  }
+
+  .kpi-soft-title {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .soft-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .soft-tag {
+    font-size: 11px;
+    background: var(--paper-warm);
+    border: 1px solid var(--grey-light);
+    color: var(--ink);
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* ─── SUCCESS CRITERIA ─── */
+  .success-section {
+    margin-bottom: 56px;
+    animation: fadeUp 0.7s 0.5s ease both;
+  }
+
+  .criteria-list {
+    counter-reset: criteria;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--grey-light);
+    background: white;
+    overflow: hidden;
+  }
+
+  .criteria-item {
+    counter-increment: criteria;
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    align-items: stretch;
+    border-bottom: 1px solid var(--grey-xlight);
+    transition: background 0.2s ease;
+  }
+
+  .criteria-item:last-child { border-bottom: none; }
+  .criteria-item:hover { background: var(--paper); }
+
+  .criteria-num {
+    background: var(--moss);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: white;
+  }
+
+  .criteria-item:nth-child(2) .criteria-num { background: var(--moss-light); }
+  .criteria-item:nth-child(3) .criteria-num { background: #5a7a6e; }
+
+  .criteria-body {
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .criteria-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .criteria-desc {
+    font-size: 12px;
+    color: var(--grey-mid);
+    line-height: 1.6;
+  }
+
+  /* ─── MANAGEMENT NOTES ─── */
+  .notes-section {
+    margin-bottom: 56px;
+    animation: fadeUp 0.7s 0.6s ease both;
+  }
+
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .note-card {
+    background: white;
+    border: 1px solid var(--grey-light);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+  }
+
+  .note-card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+
+  .note-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--grey-mid);
+    margin-bottom: 10px;
+  }
+
+  .note-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .note-title-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--moss);
+    flex-shrink: 0;
+  }
+
+  .note-body {
+    font-size: 12.5px;
+    color: var(--grey-mid);
+    line-height: 1.7;
+  }
+
+  .note-quote {
+    background: var(--paper-warm);
+    border-left: 2px solid var(--moss);
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--ink);
+    font-style: italic;
+    margin-top: 12px;
+    line-height: 1.6;
+  }
+
+  .note-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--moss), transparent);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .note-card:hover::after { opacity: 1; }
+
+  /* ─── SVG OVERVIEW ─── */
+  .overview-section {
+    margin-bottom: 56px;
+    animation: fadeUp 0.7s 0.15s ease both;
+  }
+
+  .svg-wrap {
+    background: white;
+    border: 1px solid var(--grey-light);
+    padding: 36px 32px;
+    overflow-x: auto;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    border-top: 1px solid var(--grey-light);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: fadeUp 0.7s 0.7s ease both;
+  }
+
+  .footer-left {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--grey-mid);
+    letter-spacing: 0.15em;
+  }
+
+  .footer-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 14px;
+    color: var(--moss);
+    letter-spacing: 0.05em;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <span class="doc-label">FLOWTICA · 人事文档 · 试用期工作计划</span>
+      <h1 class="main-title">陈雨萱｜<em>试用期</em><br>工作计划</h1>
+      <p class="sub-title">日本市场品牌营销推广 · 2026.04 — 2026.07</p>
+    </div>
+    <div class="header-right">
+      <div class="stamp">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="37" stroke="#b5281c" stroke-width="1.5"/>
+          <circle cx="40" cy="40" r="32" stroke="#b5281c" stroke-width="0.5"/>
+          <text x="40" y="30" text-anchor="middle" fill="#b5281c" font-family="Noto Serif JP, serif" font-size="10" letter-spacing="2">試用期</text>
+          <text x="40" y="45" text-anchor="middle" fill="#b5281c" font-family="Noto Serif JP, serif" font-size="10" letter-spacing="2">計画書</text>
+          <text x="40" y="58" text-anchor="middle" fill="#b5281c" font-family="JetBrains Mono, monospace" font-size="7" letter-spacing="1">2026.04</text>
+        </svg>
+      </div>
+      <span class="meta-row">CONFIDENTIAL · INTERNAL USE</span>
+      <span class="meta-row">REV. 2026-04-17</span>
+    </div>
+  </header>
+
+  <!-- PROFILE BAR -->
+  <div class="profile-bar">
+    <div class="profile-cell">
+      <span class="cell-label">员工姓名</span>
+      <span class="cell-value large">陈雨萱</span>
+    </div>
+    <div class="profile-cell">
+      <span class="cell-label">岗位</span>
+      <span class="cell-value">日本市场品牌营销推广</span>
+      <span class="pill">应届入职</span>
+    </div>
+    <div class="profile-cell">
+      <span class="cell-label">核心优势</span>
+      <span class="cell-value">日语 N1 · 在日留学 2 年</span>
+      <span class="pill">内容爆款经验 ×2</span>
+    </div>
+    <div class="profile-cell">
+      <span class="cell-label">关键风险</span>
+      <span class="cell-value">同事月底离职</span>
+      <span class="pill warn">⚠ 黄金交接窗口期</span>
+    </div>
+    <div class="profile-cell highlight">
+      <span class="cell-label">试用期时长</span>
+      <span class="cell-value large">3 mo.</span>
+      <span style="font-size:11px; color:rgba(255,255,255,0.6)">2026.04 → 2026.07</span>
+    </div>
+  </div>
+
+  <!-- SVG OVERVIEW TIMELINE -->
+  <section class="overview-section">
+    <div class="section-title">
+      <span class="section-num">01</span>
+      <h2 class="section-name">全局路径图</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="svg-wrap">
+      <svg viewBox="0 0 860 160" xmlns="http://www.w3.org/2000/svg" style="width:100%; min-width:640px; display:block;">
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#7a7570"/>
+          </marker>
+        </defs>
+
+        <!-- Timeline base line -->
+        <line x1="60" y1="60" x2="800" y2="60" stroke="#ccc7be" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <!-- Phase 1 -->
+        <circle cx="120" cy="60" r="26" fill="#2d4a3e"/>
+        <text x="120" y="65" text-anchor="middle" fill="white" font-family="DM Serif Display, serif" font-size="16">1</text>
+        <text x="120" y="96" text-anchor="middle" fill="#2d4a3e" font-family="Noto Sans JP, sans-serif" font-size="11" font-weight="500">接棒期</text>
+        <text x="120" y="110" text-anchor="middle" fill="#7a7570" font-family="JetBrains Mono, monospace" font-size="9">第 1-2 周</text>
+        <!-- Phase 1 items -->
+        <rect x="70" y="125" width="100" height="20" rx="2" fill="#d4e4dd" opacity="0.8"/>
+        <text x="120" y="138" text-anchor="middle" fill="#2d4a3e" font-family="Noto Sans JP, sans-serif" font-size="9">KOL档案 · 账号数据</text>
+
+        <!-- Phase 2 -->
+        <circle cx="310" cy="60" r="26" fill="#3d6454"/>
+        <text x="310" y="65" text-anchor="middle" fill="white" font-family="DM Serif Display, serif" font-size="16">2</text>
+        <text x="310" y="96" text-anchor="middle" fill="#3d6454" font-family="Noto Sans JP, sans-serif" font-size="11" font-weight="500">学习期</text>
+        <text x="310" y="110" text-anchor="middle" fill="#7a7570" font-family="JetBrains Mono, monospace" font-size="9">第 1 个月</text>
+        <rect x="260" y="125" width="100" height="20" rx="2" fill="#e8e4dc" opacity="0.8"/>
+        <text x="310" y="138" text-anchor="middle" fill="#3d6454" font-family="Noto Sans JP, sans-serif" font-size="9">竞品研究 · 洞察报告</text>
+
+        <!-- Phase 3 -->
+        <circle cx="530" cy="60" r="26" fill="#5a7a6e"/>
+        <text x="530" y="65" text-anchor="middle" fill="white" font-family="DM Serif Display, serif" font-size="16">3</text>
+        <text x="530" y="96" text-anchor="middle" fill="#5a7a6e" font-family="Noto Sans JP, sans-serif" font-size="11" font-weight="500">执行期</text>
+        <text x="530" y="110" text-anchor="middle" fill="#7a7570" font-family="JetBrains Mono, monospace" font-size="9">第 2 个月</text>
+        <rect x="480" y="125" width="100" height="20" rx="2" fill="#e8e4dc" opacity="0.8"/>
+        <text x="530" y="138" text-anchor="middle" fill="#5a7a6e" font-family="Noto Sans JP, sans-serif" font-size="9">内容运营 · KOL接触</text>
+
+        <!-- Phase 4 -->
+        <circle cx="750" cy="60" r="26" fill="#7a7570"/>
+        <text x="750" y="65" text-anchor="middle" fill="white" font-family="DM Serif Display, serif" font-size="16">4</text>
+        <text x="750" y="96" text-anchor="middle" fill="#7a7570" font-family="Noto Sans JP, sans-serif" font-size="11" font-weight="500">迭代期</text>
+        <text x="750" y="110" text-anchor="middle" fill="#7a7570" font-family="JetBrains Mono, monospace" font-size="9">第 3 个月</text>
+        <rect x="700" y="125" width="100" height="20" rx="2" fill="#e8e4dc" opacity="0.8"/>
+        <text x="750" y="138" text-anchor="middle" fill="#7a7570" font-family="Noto Sans JP, sans-serif" font-size="9">数据复盘 · 总结汇报</text>
+
+        <!-- Connector labels -->
+        <text x="215" y="52" text-anchor="middle" fill="#ccc7be" font-family="JetBrains Mono, monospace" font-size="9">———→</text>
+        <text x="420" y="52" text-anchor="middle" fill="#ccc7be" font-family="JetBrains Mono, monospace" font-size="9">———→</text>
+        <text x="640" y="52" text-anchor="middle" fill="#ccc7be" font-family="JetBrains Mono, monospace" font-size="9">———→</text>
+
+        <!-- AI Workflow Note -->
+        <rect x="240" y="8" width="380" height="22" rx="3" fill="#2d4a3e" opacity="0.08"/>
+        <text x="430" y="22" text-anchor="middle" fill="#2d4a3e" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="0.1em">AI 工作流贯穿全程（车道 A · B · C）</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- PHASE DETAIL CARDS -->
+  <section>
+    <div class="section-title">
+      <span class="section-num">02</span>
+      <h2 class="section-name">阶段任务详情</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="phases-grid">
+
+      <!-- Phase 1 -->
+      <div class="phase-detail" data-phase="1">
+        <div class="phase-detail-header">
+          <div class="phase-badge">1</div>
+          <div class="phase-detail-title">
+            <span class="phase-detail-name">接棒期</span>
+            <span class="phase-detail-period">WEEK 1–2 · 优先级 ★★★</span>
+          </div>
+        </div>
+        <ul class="task-list">
+          <li class="task-item">
+            <svg class="task-icon" viewBox="0 0 18 18" fill="none">
+              <circle cx="9" cy="9" r="8" stroke="#2d4a3e" stroke-width="1.2"/>
+              <path d="M5.5 9l2.5 2.5 4.5-4.5" stroke="#2d4a3e" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span class="task-text"><strong>KOL 联络关系交接</strong>：联系方式 + 关系温度 + 历史合作记录</span>
+          </li>
+          <li class="task-item">
+            <svg class="task-icon" viewBox="0 0 18 18" fill="none">
+              <circle cx="9" cy="9" r="8" stroke="#2d4a3e" stroke-width="1.2"/>
+              <path d="M5.5 9l2.5 2.5 4.5-4.5" stroke="#2d4a3e" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span class="task-text"><strong>社媒账号数据整理</strong>：粉丝量、互动率、历史爆款内容</span>
+          </li>
+          <li class="task-item">
+            <svg class="task-icon" viewBox="0 0 18 18" fill="none">
+              <circle cx="9" cy="9" r="8" stroke="#2d4a3e" stroke-width="1.2"/>
+              <path d="M5.5 9l2.5 2.5 4.5-4.5" stroke="#2d4a3e" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span class="task-text"><strong>众筹社群现状梳理</strong>：遗留问题 + 用户关系温度</span>
+          </li>
+          <li class="task-item">
+            <svg class="task-icon" viewBox="0 0 18 18" fill="none">
+              <circle cx="9" cy="9" r="8" stroke="#2d4a3e" stroke-width="1.2"/>
+              <path d="M5.5 9l2.5 2.5 4.5-4.5" stroke="#2d4a3e" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span class="task-text"><strong>进行中合作清单</strong>：进展 + 下一步行动项</span>
+          </li>
+        </ul>
+        <div class="deliverable-tag">📄 交付物：KOL档案 · 账号数据表 · 合作清单</div>
+        <div class="urgent-banner">
+          <p><strong>⚠ 时间紧迫：</strong>资深同事月底离职，这两周是唯一能拿到「隐性知识」的窗口，错过不可逆。</p>
+        </div>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="phase-detail" data-phase="2">
+        <div class="phase-detail-header">
+          <div class="phase-badge">2</div>
+          <div class="phase-detail-title">
+            <span class="phase-detail-name">学习期</span>
+            <span class="phase-detail-period">MONTH 1 · 建立认知底座</span>
+          </div>
+        </div>
+        <ul class="task-list">
+          <li class="task-item">
+            <svg class="task-icon" viewBox="0 0 18 18" fill="none">
+              <rect x="3" y="3" width="12" height="12" rx="2" stroke="#3d6454" stroke-width="1.2"/>
+              <path d="M6 9h6M9 6v6" stroke="#3d6454" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span class="task-text"><strong>竞品深度分析</strong>：Notepin、Neil Smart Pen 在日运营策略、定价、渠道、内容风格</span>
+          </li>
+          <li class="task-item">
+            <svg class="task-icon" viewBox="0 0 18 18" fill="none">
+              <rect x="3" y="3" width="12" height="12" rx="2" stroke="#3d6454" stroke-width="1.2"/>
+              <path d="M6 9h6M9 6v6" stroke="#3d6454" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span class="task-text"><strong>日本用户画像</strong>：整理众筹反馈 + 社媒评论，描绘真实使用场景</span>
+          </li>
+          <li class="task-item">
+            <svg class="task-icon" viewBox="0 0 18 18" fill="none">
+              <rect x="3" y="3" width="12" height="12" rx="2" stroke="#3d6454" stroke-width="1.2"/>
+              <path d="M6 9h6M9 6v6" stroke="#3d6454" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span class="task-text"><strong>平台生态摸底</strong>：Twitter/X、LINE、Instagram 日本用户习惯 + 传播力内容类型</span>
+          </li>
+          <li class="task-item">
+            <svg class="task-icon" viewBox="0 0 18 18" fill="none">
+              <rect x="3" y="3" width="12" height="12" rx="2" stroke="#3d6454" stroke-width="1.2"/>
+              <path d="M6 9h6M9 6v6" stroke="#3d6454" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span class="task-text"><strong>AI 工作流跑通</strong>：三条车道（UI文案/客服邮件/营销文案）各完成 ≥5 条真实处理记录</span>
+          </li>
+        </ul>
+        <div class="deliverable-tag">📄 交付物：日本市场洞察报告初稿</div>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="phase-detail" data-phase="3">
+        <div class="phase-detail-header">
+          <div class="phase-badge">3</div>
+          <div class="phase-detail-title">
+            <span class="phase-detail-name">执行期</span>
+            <span class="phase-detail-period">MONTH 2 · 从学习转向独立产出</span>
+          </div>
+        </div>
+        <ul class="task-list">
+          <li class="task-item">
+            <svg class="task-icon" viewBox="0 0 18 18" fill="none">
+              <path d="M9 2l2 4h4l-3.2 2.8 1.2 4.2L9 11l-4 2 1.2-4.2L3 6h4z" stroke="#5a7a6e" stroke-width="1.2" stroke-linejoin="round"/>
+            </svg>
+            <span class="task-text"><strong>独立社媒内容运营</strong>：按计划频率策划并发布日本社媒内容，记录互动数据</span>
+          </li>
+          <li class="task-item">
+            <svg class="task-icon" viewBox="0 0 18 18" fill="none">
+              <path d="M9 2l2 4h4l-3.2 2.8 1.2 4.2L9 11l-4 2 1.2-4.2L3 6h4z" stroke="#5a7a6e" stroke-width="1.2" stroke-linejoin="round"/>
+            </svg>
+            <span class="task-text"><strong>主动接触新 KOL</strong>：不等分配，自主发现并接触 ≥5 个潜在 KOL，完成档案建立</span>
+          </li>
+          <li class="task-item">
+            <svg class="task-icon" viewBox="0 0 18 18" fill="none">
+              <path d="M9 2l2 4h4l-3.2 2.8 1.2 4.2L9 11l-4 2 1.2-4.2L3 6h4z" stroke="#5a7a6e" stroke-width="1.2" stroke-linejoin="round"/>
+            </svg>
+            <span class="task-text"><strong>文化规则库积累</strong>：营销文案本地化实践，积累日本市场文化规则 ≥10 条</span>
+          </li>
+        </ul>
+        <div class="deliverable-tag">📄 交付物：内容产出记录 · 新KOL档案(≥5) · 文化规则库</div>
+      </div>
+
+      <!-- Phase 4 -->
+      <div class="phase-detail" data-phase="4">
+        <div class="phase-detail-header">
+          <div class="phase-badge">4</div>
+          <div class="phase-detail-title">
+            <span class="phase-detail-name">迭代期</span>
+            <span class="phase-detail-period">MONTH 3 · 数据驱动，交出答卷</span>
+          </div>
+        </div>
+        <ul class="task-list">
+          <li class="task-item">
+            <svg class="task-icon" viewBox="0 0 18 18" fill="none">
+              <path d="M4 14V8M8 14V5M12 14V9M16 14V3" stroke="#7a7570" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span class="task-text"><strong>数据复盘</strong>：分析第2个月内容表现，识别爆款规律，制定下一步调整策略</span>
+          </li>
+          <li class="task-item">
+            <svg class="task-icon" viewBox="0 0 18 18" fill="none">
+              <path d="M4 14V8M8 14V5M12 14V9M16 14V3" stroke="#7a7570" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span class="task-text"><strong>AI 工作流优化</strong>：基于真实错误案例更新 Prompt，三条车道均完成至少1次迭代</span>
+          </li>
+          <li class="task-item">
+            <svg class="task-icon" viewBox="0 0 18 18" fill="none">
+              <path d="M4 14V8M8 14V5M12 14V9M16 14V3" stroke="#7a7570" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span class="task-text"><strong>试用期总结</strong>：对照考核维度自评，提出下一阶段工作计划</span>
+          </li>
+        </ul>
+        <div class="deliverable-tag">📄 交付物：数据复盘报告 · 工作流v1.1 · 试用期总结</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- KPI SECTION -->
+  <section class="kpi-section" style="margin-top:48px;">
+    <div class="section-title">
+      <span class="section-num">03</span>
+      <h2 class="section-name">考核维度</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M9 2C5.13 2 2 5.13 2 9s3.13 7 7 7 7-3.13 7-7-3.13-7-7-7zm.5 10.25h-1v-4.5h1v4.5zm0-6h-1v-1h1v1z" fill="#2d4a3e" opacity="0.6"/>
+          </svg>
+        </div>
+        <div>
+          <span class="kpi-number">≥5</span><span class="kpi-unit"> 个</span>
+        </div>
+        <div class="kpi-desc">新 KOL 接触并建档（第2个月达成）</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M3 4h12v10H3z" stroke="#2d4a3e" stroke-width="1.2" opacity="0.6" fill="none"/>
+            <path d="M6 8h6M6 11h4" stroke="#2d4a3e" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+          </svg>
+        </div>
+        <div>
+          <span class="kpi-number">≥2</span><span class="kpi-unit"> 份</span>
+        </div>
+        <div class="kpi-desc">竞品与用户洞察报告（试用期内完成）</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M9 3v12M3 9h12" stroke="#2d4a3e" stroke-width="1.4" stroke-linecap="round" opacity="0.6"/>
+          </svg>
+        </div>
+        <div>
+          <span class="kpi-number">≥1</span><span class="kpi-unit"> 个</span>
+        </div>
+        <div class="kpi-desc">完整运转的 AI 自动化工作流（能力要求，非加分项）</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon-wrap">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M4 14V8M8 14V5M12 14V9" stroke="#2d4a3e" stroke-width="1.4" stroke-linecap="round" opacity="0.6"/>
+          </svg>
+        </div>
+        <div>
+          <span class="kpi-number">15</span><span class="kpi-unit"> 条</span>
+        </div>
+        <div class="kpi-desc">工作流真实处理记录（每车道 ≥5 条）</div>
+      </div>
+    </div>
+    <div class="kpi-row2">
+      <div class="kpi-soft">
+        <div class="kpi-soft-title">软指标</div>
+        <div class="soft-tags">
+          <span class="soft-tag">主动提问的质量</span>
+          <span class="soft-tag">遇障碍 → 解决而非绕开</span>
+          <span class="soft-tag">日本用户判断成熟度</span>
+          <span class="soft-tag">从执行型 → 主动判断型</span>
+        </div>
+      </div>
+      <div class="kpi-soft" style="background: var(--paper-warm);">
+        <div class="kpi-soft-title">社媒数据基线</div>
+        <div style="font-size:12px; color:var(--grey-mid); line-height:1.7;">
+          内容产出数量与互动数据以入职后第1个月建立基线，第2-3个月对比增长，无预设绝对数字门槛。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUCCESS CRITERIA -->
+  <section class="success-section">
+    <div class="section-title">
+      <span class="section-num">04</span>
+      <h2 class="section-name">「独当一面」验收标准</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="criteria-list">
+      <div class="criteria-item">
+        <div class="criteria-num">一</div>
+        <div class="criteria-body">
+          <div class="criteria-title">能独立判断内容发布价值</div>
+          <div class="criteria-desc">看到一条日本社媒内容，能给出「值得发 / 不值得发」的判断，并能说清楚原因——背后是对日本用户和平台生态的真实理解，而非猜测。</div>
+        </div>
+      </div>
+      <div class="criteria-item">
+        <div class="criteria-num">二</div>
+        <div class="criteria-body">
+          <div class="criteria-title">主动发现并跟进 KOL 合作机会</div>
+          <div class="criteria-desc">不等线索分配，自己在日本平台上找到、接触、并推进至少一个有实质意义的 KOL 合作——这是从「执行者」到「主动者」的分水岭。</div>
+        </div>
+      </div>
+      <div class="criteria-item">
+        <div class="criteria-num">三</div>
+        <div class="criteria-body">
+          <div class="criteria-title">输出让人觉得「她真懂日本用户」的报告</div>
+          <div class="criteria-desc">写出一份竞品分析或用户洞察报告，读者（不论懂不懂日语）看完后的第一反应是「她真的在日本生活过」——有真实感知，有文化细节，不是翻译堆砌。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANAGEMENT NOTES -->
+  <section class="notes-section">
+    <div class="section-title">
+      <span class="section-num">05</span>
+      <h2 class="section-name">管理备注</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="notes-grid">
+      <div class="note-card">
+        <div class="note-number">NOTE · 01</div>
+        <div class="note-title"><div class="note-title-dot"></div>第一次 1-1 开场方式</div>
+        <div class="note-body">先提问，而不是宣布考核框架。她是 ENFP，需要参与感，双向确认的考核框架比单向宣布更有执行动力。</div>
+        <div class="note-quote">「你觉得从现在到独立负责日本市场，你自己最大的跨越是什么？」</div>
+      </div>
+      <div class="note-card">
+        <div class="note-number">NOTE · 02</div>
+        <div class="note-title"><div class="note-title-dot"></div>AI 工具期望要点透</div>
+        <div class="note-body">不要含糊带过。她目前 AI 使用停留在聊天阶段，试用期内必须有自己设计的工作流落地。这是能力要求，不是加分项。明确说清楚。</div>
+      </div>
+      <div class="note-card">
+        <div class="note-number">NOTE · 03</div>
+        <div class="note-title"><div class="note-title-dot"></div>给她安全感的方式</div>
+        <div class="note-body">23 岁应届，月底独自面对日本市场，压力真实。需要明确告知：遇判断困难时怎么找你、你的响应节奏，以及你看重的是学习速度，不是完美成绩。</div>
+      </div>
+      <div class="note-card">
+        <div class="note-number">NOTE · 04</div>
+        <div class="note-title"><div class="note-title-dot"></div>持续观察的关键维度</div>
+        <div class="note-body">她没有个人社媒创作经验，内容经验全来自非商业环境（共青团、学校公号）。能否写出「不像品牌在说话」的本土内容，需要工作中持续验证，不能用面试表现预判。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-left">
+      CONFIDENTIAL · INTERNAL USE ONLY<br>
+      整理自 2026-04-12 沟通记录 · 基于面试文字稿及背景材料分析
+    </div>
+    <div class="footer-brand">FLOWTICA · Scribe</div>
+  </footer>
+
+</div>
+</body>
+</html>
